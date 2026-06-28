@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Darkfox Terminal</title>
+
+<style>
+body {
+    margin: 0;
+    background: #050607;
+    color: #00ff88;
+    font-family: monospace;
+}
+
+/* boot */
+#boot {
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:black;
+    color:#00ff88;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+#hackText {
+    white-space: pre-line;
+    margin-top:10px;
+}
+
+/* main */
+.container {
+    padding:40px;
+    max-width:900px;
+    margin:auto;
+}
+
+.glitch {
+    font-size:40px;
+    font-weight:bold;
+    color:#00ff88;
+}
+
+.block {
+    margin-top:20px;
+    padding:15px;
+    border:1px solid #00ff88;
+    background:rgba(0,255,136,0.05);
+}
+
+.glitch-text {
+    position:relative;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position:absolute;
+    left:0;
+    top:0;
+}
+
+.glitch-text::before { color:#ff00ff; transform:translate(2px,0); }
+.glitch-text::after { color:#00ffff; transform:translate(-2px,0); }
+</style>
+</head>
+
+<body>
+
+<!-- BOOT -->
+<div id="boot">
+    <div>ACCESSING DARKFOX...</div>
+    <div id="hackText"></div>
+</div>
+
+<!-- SITE -->
+<div class="container">
+
+    <div class="glitch">DARKFOX TERMINAL</div>
+
+    <div class="block">
+        <div class="glitch-text" data-text="WEB DEV">WEB DEV</div>
+        <p>Разработка сайтов — @Daarkfox</p>
+    </div>
+
+    <div class="block">
+        <div class="glitch-text" data-text="NUMBERS">NUMBERS</div>
+        <p>Физ номера — @Moder_Darkfox</p>
+    </div>
+
+    <div class="block">
+        <div class="glitch-text" data-text="BOOST">BOOST</div>
+        <p>Telegram звезды — @Darkfox_stars_bot</p>
+    </div>
+
+</div>
+
+<script>
+const lines = [
+"connecting...",
+"loading system...",
+"access granted"
+];
+
+let i = 0;
+const el = document.getElementById("hackText");
+
+function run(){
+    if(i < lines.length){
+        el.innerHTML += lines[i] + "\n";
+        i++;
+        setTimeout(run, 600);
+    } else {
+        setTimeout(()=> {
+            document.getElementById("boot").style.display="none";
+        }, 700);
+    }
+}
+
+run();
+</script>
+
+</body>
+</html>
